@@ -76,22 +76,22 @@ from pyspark.sql.types import *
 
 # ✅ SOLUTION: Customer Enrichment
 
-# customer_schema = "customer_id STRING, name STRING, email STRING, country STRING, risk_tier STRING, created_at DATE"
-# customers_df = (spark.read
-#   .option("header", "true")
-#   .schema(customer_schema)
-#   .csv(CUSTOMERS_RAW_PATH)
-#   .withColumnRenamed("name", "customer_name")
-#   .withColumnRenamed("country", "customer_country")
-#   .select("customer_id", "customer_name", "customer_country", "risk_tier"))
-#
-# bronze_txns_stream = (spark.readStream
-#   .table(TABLE_BRONZE_TRANSACTIONS))
-#
-# enriched_txns_df = (bronze_txns_stream
-#   .join(customers_df, "customer_id", "left")
-#   .withColumn("customer_name", F.coalesce(F.col("customer_name"), F.lit("Unknown Customer")))
-#   .withColumn("customer_country", F.coalesce(F.col("customer_country"), F.lit("Unknown"))))
+customer_schema = "customer_id STRING, name STRING, email STRING, country STRING, risk_tier STRING, created_at DATE"
+customers_df = (spark.read
+  .option("header", "true")
+  .schema(customer_schema)
+  .csv(CUSTOMERS_RAW_PATH)
+  .withColumnRenamed("name", "customer_name")
+  .withColumnRenamed("country", "customer_country")
+  .select("customer_id", "customer_name", "customer_country", "risk_tier"))
+
+bronze_txns_stream = (spark.readStream
+  .table(TABLE_BRONZE_TRANSACTIONS))
+
+enriched_txns_df = (bronze_txns_stream
+  .join(customers_df, "customer_id", "left")
+  .withColumn("customer_name", F.coalesce(F.col("customer_name"), F.lit("Unknown Customer")))
+  .withColumn("customer_country", F.coalesce(F.col("customer_country"), F.lit("Unknown"))))
 
 # COMMAND ----------
 
@@ -127,19 +127,19 @@ from pyspark.sql.types import *
 
 # ✅ SOLUTION: Merchant Enrichment with Null Handling
 
-# merchant_schema = "merchant_id STRING, name STRING, category_code STRING, country STRING, risk_score INT, onboarded_at DATE"
-# merchants_df = (spark.read
-#   .schema(merchant_schema)
-#   .json(MERCHANTS_RAW_PATH)
-#   .withColumnRenamed("name", "merchant_name")
-#   .withColumnRenamed("country", "merchant_country")
-#   .withColumnRenamed("risk_score", "merchant_risk_score")
-#   .select("merchant_id", "merchant_name", "category_code", "merchant_country", "merchant_risk_score"))
-#
-# enriched_full_df = (enriched_txns_df
-#   .join(merchants_df, "merchant_id", "left")
-#   .withColumn("merchant_name", F.coalesce(F.col("merchant_name"), F.lit("Unknown Merchant")))
-#   .withColumn("merchant_country", F.coalesce(F.col("merchant_country"), F.lit("Unknown"))))
+merchant_schema = "merchant_id STRING, name STRING, category_code STRING, country STRING, risk_score INT, onboarded_at DATE"
+merchants_df = (spark.read
+  .schema(merchant_schema)
+  .json(MERCHANTS_RAW_PATH)
+  .withColumnRenamed("name", "merchant_name")
+  .withColumnRenamed("country", "merchant_country")
+  .withColumnRenamed("risk_score", "merchant_risk_score")
+  .select("merchant_id", "merchant_name", "category_code", "merchant_country", "merchant_risk_score"))
+
+enriched_full_df = (enriched_txns_df
+  .join(merchants_df, "merchant_id", "left")
+  .withColumn("merchant_name", F.coalesce(F.col("merchant_name"), F.lit("Unknown Merchant")))
+  .withColumn("merchant_country", F.coalesce(F.col("merchant_country"), F.lit("Unknown"))))
 
 # COMMAND ----------
 

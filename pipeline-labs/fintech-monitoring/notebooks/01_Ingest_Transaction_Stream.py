@@ -74,24 +74,24 @@ from pyspark.sql.types import *
 
 # ✅ SOLUTION: Configure Auto Loader with Rescue
 
-# txn_schema = StructType([
-#     StructField("txn_id", StringType(), True),
-#     StructField("customer_id", StringType(), True),
-#     StructField("merchant_id", StringType(), True),
-#     StructField("amount", DoubleType(), True),
-#     StructField("currency", StringType(), True),
-#     StructField("channel", StringType(), True),
-#     StructField("ip_country", StringType(), True),
-#     StructField("timestamp", TimestampType(), True)
-# ])
-#
-# raw_txns_df = (spark.readStream
-#   .format("cloudFiles")
-#   .option("cloudFiles.format", "json")
-#   .schema(txn_schema)
-#   .option("cloudFiles.schemaLocation", CHECKPOINT_PATH + "/schema_bronze")
-#   .option("rescuedDataColumn", "_rescued_data")
-#   .load(TRANSACTIONS_RAW_PATH))
+txn_schema = StructType([
+    StructField("txn_id", StringType(), True),
+    StructField("customer_id", StringType(), True),
+    StructField("merchant_id", StringType(), True),
+    StructField("amount", DoubleType(), True),
+    StructField("currency", StringType(), True),
+    StructField("channel", StringType(), True),
+    StructField("ip_country", StringType(), True),
+    StructField("timestamp", TimestampType(), True)
+])
+
+raw_txns_df = (spark.readStream
+  .format("cloudFiles")
+  .option("cloudFiles.format", "json")
+  .schema(txn_schema)
+  .option("cloudFiles.schemaLocation", CHECKPOINT_PATH + "/schema_bronze")
+  .option("rescuedDataColumn", "_rescued_data")
+  .load(TRANSACTIONS_RAW_PATH))
 
 # COMMAND ----------
 
@@ -152,9 +152,9 @@ generate_batch(n_files=2, records_per_file=50)
 
 # ✅ SOLUTION: Deduplicate Payment Retries
 
-# deduped_txns_df = (raw_txns_df
-#   .withWatermark("timestamp", "5 minutes")
-#   .dropDuplicatesWithinWatermark(["txn_id"]))
+deduped_txns_df = (raw_txns_df
+  .withWatermark("timestamp", "5 minutes")
+  .dropDuplicatesWithinWatermark(["txn_id"]))
 
 # COMMAND ----------
 
@@ -188,18 +188,18 @@ generate_batch(n_files=2, records_per_file=50)
 
 # ✅ SOLUTION: Write Bronze Transaction Table
 
-# (deduped_txns_df
-#   .withColumn("_ingestion_timestamp", F.current_timestamp())
-#   .writeStream
-#   .format("delta")
-#   .outputMode("append")
-#   .option("checkpointLocation", CHECKPOINT_PATH + "/bronze_txns")
-#   .trigger(availableNow=True)
-#   .table(TABLE_BRONZE_TRANSACTIONS))
-#
-# # Wait for the stream to finish before proceeding
-# for s in spark.streams.active:
-#     s.awaitTermination()
+(deduped_txns_df
+  .withColumn("_ingestion_timestamp", F.current_timestamp())
+  .writeStream
+  .format("delta")
+  .outputMode("append")
+  .option("checkpointLocation", CHECKPOINT_PATH + "/bronze_txns")
+  .trigger(availableNow=True)
+  .table(TABLE_BRONZE_TRANSACTIONS))
+
+# Wait for the stream to finish before proceeding
+for s in spark.streams.active:
+    s.awaitTermination()
 
 # COMMAND ----------
 
@@ -259,12 +259,12 @@ display(bronze_result.limit(10))
 
 # ✅ SOLUTION: Inspect Rescued Data
 
-# rescued_df = (spark.read
-#   .table(TABLE_BRONZE_TRANSACTIONS)
-#   .filter("_rescued_data IS NOT NULL"))
-#
-# print(f"Rescued records in Bronze: {rescued_df.count()}")
-# display(rescued_df.select("txn_id", "customer_id", "amount", "timestamp", "_rescued_data"))
+rescued_df = (spark.read
+  .table(TABLE_BRONZE_TRANSACTIONS)
+  .filter("_rescued_data IS NOT NULL"))
+
+print(f"Rescued records in Bronze: {rescued_df.count()}")
+display(rescued_df.select("txn_id", "customer_id", "amount", "timestamp", "_rescued_data"))
 
 # COMMAND ----------
 
