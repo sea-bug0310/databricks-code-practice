@@ -41,12 +41,12 @@ Tip: if stuck, see the solution below.
 
 ### ---------------------
 ### Solution Is Below 
-# @dp.temporary_view(
-#     name=SILVER_CUSTOMERS_CURRENT,
-#     comment="Current customers (SCD2)"
-# )
-# def silver_customers_current():
-#     return spark.read.table(SILVER_CUSTOMERS).filter(F.col("__END_AT").isNull())
+@dp.temporary_view(
+    name=SILVER_CUSTOMERS_CURRENT,
+    comment="Current customers (SCD2)"
+)
+def silver_customers_current():
+    return spark.read.table(SILVER_CUSTOMERS).filter(F.col("__END_AT").isNull())
 
 
 ##########################################################################################
@@ -80,12 +80,12 @@ Tips:
 
 ### ---------------------
 ### Solution Is Below 
-# @dp.temporary_view(
-#     name=SILVER_PRODUCTS_CURRENT,
-#     comment="Current products (SCD2)"
-# )
-# def silver_products_current():
-#     return spark.read.table(SILVER_PRODUCTS).filter(F.col("__END_AT").isNull())
+@dp.temporary_view(
+    name=SILVER_PRODUCTS_CURRENT,
+    comment="Current products (SCD2)"
+)
+def silver_products_current():
+    return spark.read.table(SILVER_PRODUCTS).filter(F.col("__END_AT").isNull())
 
 
 ##########################################################################################
@@ -119,12 +119,12 @@ Tips:
 
 ### ---------------------
 ### Solution Is Below 
-# @dp.temporary_view(
-#     name=SILVER_STORES_CURRENT,
-#     comment="Current stores (SCD2)"
-# )
-# def silver_stores_current():
-#     return spark.read.table(SILVER_STORES).filter(F.col("__END_AT").isNull())
+@dp.temporary_view(
+    name=SILVER_STORES_CURRENT,
+    comment="Current stores (SCD2)"
+)
+def silver_stores_current():
+    return spark.read.table(SILVER_STORES).filter(F.col("__END_AT").isNull())
 
 ##########################################################################################
 # Done with this file? Run a pipeline update, do the Silver current views checks in

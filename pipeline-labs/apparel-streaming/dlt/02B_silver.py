@@ -65,17 +65,17 @@ Tip: if stuck, see the solution below.
 
 ### ---------------------
 ### Solution Is Below 
-# dp.create_streaming_table(SILVER_CUSTOMERS)
-# dp.create_auto_cdc_flow(
-#     target=SILVER_CUSTOMERS,
-#     source=CUSTOMERS_CLEANED_STREAM,
-#     keys=["customer_id"],
-#     sequence_by=F.col("last_update_time"),
-#     ignore_null_updates=True,
-#     track_history_column_list=['name', 'email', 'address', 'phone_number', 'gender'],
-#     except_column_list=["last_update_time", "ingest_timestamp", "source_file_path"],
-#     stored_as_scd_type=2
-# )
+dp.create_streaming_table(SILVER_CUSTOMERS)
+dp.create_auto_cdc_flow(
+    target=SILVER_CUSTOMERS,
+    source=CUSTOMERS_CLEANED_STREAM,
+    keys=["customer_id"],
+    sequence_by=F.col("last_update_time"),
+    ignore_null_updates=True,
+    track_history_column_list=['name', 'email', 'address', 'phone_number', 'gender'],
+    except_column_list=["last_update_time", "ingest_timestamp", "source_file_path"],
+    stored_as_scd_type=2
+)
 
 
 ##########################################################################################
@@ -120,17 +120,17 @@ Tip: if stuck, see the solution below.
 
 ### ---------------------
 ### Solution Is Below 
-# dp.create_streaming_table(SILVER_PRODUCTS)
-# dp.create_auto_cdc_flow(
-#     target=SILVER_PRODUCTS,
-#     source=PRODUCTS_CLEANED_STREAM,
-#     keys=["product_id"],
-#     sequence_by=F.col("last_update_time"),
-#     ignore_null_updates=True,
-#     except_column_list=["last_update_time", "ingest_timestamp", "source_file_path"],
-#     track_history_column_list=['name', 'category', 'brand', 'price', 'description', 'color', 'size'],
-#     stored_as_scd_type=2
-# )
+dp.create_streaming_table(SILVER_PRODUCTS)
+dp.create_auto_cdc_flow(
+    target=SILVER_PRODUCTS,
+    source=PRODUCTS_CLEANED_STREAM,
+    keys=["product_id"],
+    sequence_by=F.col("last_update_time"),
+    ignore_null_updates=True,
+    except_column_list=["last_update_time", "ingest_timestamp", "source_file_path"],
+    track_history_column_list=['name', 'category', 'brand', 'price', 'description', 'color', 'size'],
+    stored_as_scd_type=2
+)
 
 ##########################################################################################
 ##########################################################################################
@@ -176,17 +176,17 @@ Tip: if stuck, see the solution below.
 
 ### ---------------------
 ### Solution Is Below 
-# dp.create_streaming_table(SILVER_STORES)
-# dp.create_auto_cdc_flow(
-#     target=SILVER_STORES,
-#     source=STORES_CLEANED_STREAM,
-#     keys=["store_id"],
-#     sequence_by=F.col("last_update_time"),
-#     ignore_null_updates=True,
-#     except_column_list=["last_update_time", "ingest_timestamp", "source_file_path"],
-#     track_history_column_list=['name', 'address', 'manager', 'status'],
-#     stored_as_scd_type=2
-# )
+dp.create_streaming_table(SILVER_STORES)
+dp.create_auto_cdc_flow(
+    target=SILVER_STORES,
+    source=STORES_CLEANED_STREAM,
+    keys=["store_id"],
+    sequence_by=F.col("last_update_time"),
+    ignore_null_updates=True,
+    except_column_list=["last_update_time", "ingest_timestamp", "source_file_path"],
+    track_history_column_list=['name', 'address', 'manager', 'status'],
+    stored_as_scd_type=2
+)
 
 ##########################################################################################
 # Done with this file? Run a pipeline update, do the Silver SCD2 checks and the customer,

@@ -52,16 +52,16 @@ Tip: if stuck, see the solution below.
 
 ### ---------------------
 ### Solution Is Below 
-# @dp.table(name=SILVER_SALES_TRANSACTIONS, comment="Stream sales table (positive quantity)")
-# @dp.expect_or_drop("valid_discount", "discount_applied >= 0")
-# @dp.expect_or_drop("valid_store_id", "store_id IS NOT NULL")
-# @dp.expect_or_drop("valid_customer_id", "customer_id IS NOT NULL")
-# @dp.expect_or_drop("valid_product_id", "product_id IS NOT NULL")
-# def silver_sales_transactions():
-#     return (
-#         spark.readStream.table(SALES_CLEANED_STREAM)
-#         .filter(F.col("quantity") > 0)
-#     )
+@dp.table(name=SILVER_SALES_TRANSACTIONS, comment="Stream sales table (positive quantity)")
+@dp.expect_or_drop("valid_discount", "discount_applied >= 0")
+@dp.expect_or_drop("valid_store_id", "store_id IS NOT NULL")
+@dp.expect_or_drop("valid_customer_id", "customer_id IS NOT NULL")
+@dp.expect_or_drop("valid_product_id", "product_id IS NOT NULL")
+def silver_sales_transactions():
+    return (
+        spark.readStream.table(SALES_CLEANED_STREAM)
+        .filter(F.col("quantity") > 0)
+    )
 
 
 
@@ -111,19 +111,19 @@ Tips:
 
 ### ---------------------
 ### Solution Is Below 
-# @dp.table(name=SILVER_RETURNS_TRANSACTIONS, comment="Stream returns table (negative quantity)")
-# @dp.expect_or_drop("valid_discount", "discount_applied >= 0")
-# @dp.expect_or_drop("valid_store_id", "store_id IS NOT NULL")
-# @dp.expect_or_drop("valid_customer_id", "customer_id IS NOT NULL")
-# @dp.expect_or_drop("valid_product_id", "product_id IS NOT NULL")
-# def silver_returns_transactions():
-#     return (
-#         spark.readStream.table(SALES_CLEANED_STREAM)
-#         .filter(F.col("quantity") < 0)
-#         .withColumn("returned_quantity", F.abs(F.col("quantity")))
-#         .withColumn("returned_amount", F.abs(F.col("total_amount")))
-#         .drop("quantity", "total_amount")
-#     )
+@dp.table(name=SILVER_RETURNS_TRANSACTIONS, comment="Stream returns table (negative quantity)")
+@dp.expect_or_drop("valid_discount", "discount_applied >= 0")
+@dp.expect_or_drop("valid_store_id", "store_id IS NOT NULL")
+@dp.expect_or_drop("valid_customer_id", "customer_id IS NOT NULL")
+@dp.expect_or_drop("valid_product_id", "product_id IS NOT NULL")
+def silver_returns_transactions():
+    return (
+        spark.readStream.table(SALES_CLEANED_STREAM)
+        .filter(F.col("quantity") < 0)
+        .withColumn("returned_quantity", F.abs(F.col("quantity")))
+        .withColumn("returned_amount", F.abs(F.col("total_amount")))
+        .drop("quantity", "total_amount")
+    )
 
 ##########################################################################################
 # Done with this file? Run a pipeline update, do the Silver facts checks and the sales
